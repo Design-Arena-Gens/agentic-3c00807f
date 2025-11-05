@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page-bg: theme('colors.gray.50');
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+.container-prose h1 { @apply text-3xl font-bold; }
+.container-prose h2 { @apply text-2xl font-semibold; }
+.container-prose h3 { @apply text-xl font-semibold; }
+
+/* Print styles for A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html, body {
+    background: white;
+  }
+  .print-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 14mm;
+    box-shadow: none !important;
+    page-break-after: always;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Screen preview page */
+.print-page {
+  @apply bg-white shadow-xl rounded-lg;
+}
